@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111440-C091-hanna-a300734-square-index-divisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 0} a(n)x^n\\in\\mathbb{Z}[[x]]$ be the formal power series with $a(0)=a(1)=1$ that satisfies the following condition for every integer $n>1$.\n$$\n[x^n]A\\!\\left(\\frac{x}{A(x)^{2n^2}}\\right)=0.\n$$\nProve or disprove that $n^2$ divides $a(n)$ for every integer $n\\ge 1$.",
+          "title": "Hanna’s square-index divisibility conjecture for OEIS A300734",
+          "value": "Each degree uses a different substitution. The conjecture predicts that vanishing along this diagonal forces each coefficient to be divisible by the square of its index."
+        },
+        "zh": {
+          "statement": "令 $A(x)=\\sum_{n\\ge 0} a(n)x^n\\in\\mathbb{Z}[[x]]$ 为满足 $a(0)=a(1)=1$ 的形式幂级数，并且对每个整数 $n>1$ 都有\n$$\n[x^n]A\\!\\left(\\frac{x}{A(x)^{2n^2}}\\right)=0.\n$$\n证明或否证：对每个整数 $n\\ge 1$，都有 $n^2$ 整除 $a(n)$。",
+          "title": "Hanna 关于 OEIS A300734 的下标平方整除猜想",
+          "value": "代入的表达式随次数变化。猜想断言这些对角系数消失会迫使原级数的每个正下标系数被其下标的平方整除。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A300734, COMMENTS, “Conjecture: n^2 divides a(n) for n>=1.” The entry heading gives the vanishing condition. DATA, OFFSET, EXAMPLE, and the PARI code in PROG fix the normalization.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed the divisibility conjecture in OEIS A300734. The TrureTuring team proved the full assertion in the cited Lean theorem at the pinned revision.",
+        "revision": "6842ddbdf6fa656006d1eafeb4e094593f0b26c7",
+        "sha256": "0e172546ec25a46af2bbeed21d0571079ad64d6419b6c43aa4f073e802ca7852"
+      },
+      "state": "preparing",
+      "target_digest": "ed065c95c28a566b71f3d473ca929766ff051061749e1e92c6312a711473d144"
+    }
+  }
 }
