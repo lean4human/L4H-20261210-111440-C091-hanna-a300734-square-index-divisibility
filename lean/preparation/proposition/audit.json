@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The formal expansion starts at degree zero. Its quantification over coefficients includes the constant term.",
+      "clause": "integer-series",
+      "conclusion": "The divisibility conclusion concerns the coefficients of the same A introduced by the binder.",
+      "definitions": "PowerSeries ℤ models formal integer power series. PowerSeries.coeff n A is the coefficient a(n) in the source expansion.",
+      "dependencies": "The domain and coefficient map come from Mathlib. The pinned uniqueness theorem reconciles the source description with the universal binder.",
+      "hypotheses": "The two initial values and the diagonal vanishing condition restrict the universally quantified series by implication.",
+      "nonvacuity": "The fixed generating_equation theorem at exponent m ↦ 2m² supplies a normalized integer series satisfying the hypotheses.",
+      "quantifiers": "Lean quantifies over every integer formal series A. The fixed uniqueness theorem identifies all qualifying series with the single normalized series described by the source.",
+      "scope_and_credit": "The binder describes the series of OEIS A300734 with its specified exponent function. Paul D. Hanna is the source author.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero occurs in normalization. The diagonal vanishing and divisibility quantifiers begin at later indices.",
+      "clause": "constant-coefficient",
+      "conclusion": "This premise makes the formal inverse used in the diagonal expression the one corresponding to the constant unit 1.",
+      "definitions": "At index zero, PowerSeries.coeff 0 A is the formal constant coefficient A(0).",
+      "dependencies": "The definition of a(n) as the nth coefficient identifies a(0) with PowerSeries.coeff 0 A.",
+      "hypotheses": "The equality is the first half of the normalization. OEIS DATA and OFFSET identify the index-zero term as one, and PROG initializes it to one.",
+      "nonvacuity": "The first conjunct of generating_equation supplies this equality for the fixed normalized series.",
+      "quantifiers": "The constant coefficient equality applies to every series A tested by the implication.",
+      "scope_and_credit": "This initial coefficient comes from the A300734 data and program credited to Paul D. Hanna.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-one coefficient of the substitution equals a(1), since the inner series has zero constant coefficient and linear coefficient one.",
+      "clause": "linear-coefficient",
+      "conclusion": "At the first index of the conclusion, the asserted divisibility is that 1 divides this linear coefficient.",
+      "definitions": "PowerSeries.coeff 1 A extracts the integer coefficient of x in the source expansion.",
+      "dependencies": "The origin of this premise is the source normalization. It is also the h1 argument of the upstream uniqueness theorem.",
+      "hypotheses": "The equality is the second half of the normalization. The second term in OEIS DATA and the initialization in PROG both give it as one.",
+      "nonvacuity": "The second conjunct of generating_equation supplies this equality for the fixed normalized series.",
+      "quantifiers": "The linear coefficient equality applies to every series A tested by the implication.",
+      "scope_and_credit": "This initial coefficient is part of Hanna’s A300734 sequence and fixes the input to the cited solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Multiplication by X sets the constant coefficient of the inner series to zero, as required for formal substitution.",
+      "clause": "formal-inverse",
+      "conclusion": "Multiplication by PowerSeries.X yields the inner series x divided by A(x) raised to the power 2n².",
+      "definitions": "With constant coefficient one, invOfUnit A 1 is the formal multiplicative inverse of A. Raising it to 2n² gives the inverse of the denominator.",
+      "dependencies": "The formal series inverse and substitution use Mathlib. The upstream defining equation uses the identical invOfUnit and subst expressions.",
+      "hypotheses": "The preceding coefficient-zero equality supplies the unit 1 required to interpret the inverse of A in the formula.",
+      "nonvacuity": "A constant coefficient of one occurs in the fixed normalized series, and its inverse exists over the integers.",
+      "quantifiers": "For each diagonal index n above one, the inverse is taken in the same integer series ring with exponent 2n².",
+      "scope_and_credit": "This is Lean’s interpretation of the quotient in the title line of Hanna’s OEIS A300734 entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The vanishing condition begins at n = 2. The source examples show that the first two diagonal entries are both one.",
+      "clause": "vanishing-diagonal",
+      "conclusion": "The entire universally quantified vanishing condition is a premise of the forward divisibility implication.",
+      "definitions": "PowerSeries.coeff n extracts the degree-n term of the outer series evaluated at the n-dependent inner series.",
+      "dependencies": "The source heading and examples fix the diagonal, and generating_unique takes the exact same hypotheses on the same series.",
+      "hypotheses": "The zero equation is imposed on the n-th coefficient for each n above one, with the exponent 2n² in the same row.",
+      "nonvacuity": "The last conjunct of generating_equation supplies all these equalities simultaneously at exponent m ↦ 2m².",
+      "quantifiers": "Every integer n above one has a corresponding natural index above one, so the Lean binder covers exactly the source range.",
+      "scope_and_credit": "The factor two and squared index in the exponent distinguish Hanna’s A300734 from the cross-referenced OEIS entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The divisibility range includes n = 1, where the divisor is one. It excludes n = 0 and has no upper cutoff.",
+      "clause": "positive-index-divisibility",
+      "conclusion": "The divisor is (n : ℤ)² and the dividend is the degree-n coefficient. This is the forward assertion in the OEIS COMMENTS line.",
+      "definitions": "The index is cast to an integer before squaring so the divisibility relation is the integer relation on the coefficient of A.",
+      "dependencies": "The pinned generating_unique theorem identifies A with generatingSeries. Its coeff_mk identity identifies the coefficient with the dividend of hanna_conjecture_a300734.",
+      "hypotheses": "The conclusion retains both normalizing coefficients and the simultaneous vanishing premise of the source-defined series.",
+      "nonvacuity": "The normalized series exists by generating_equation, and the pinned entry-specific theorem proves its divisibility at every permitted index.",
+      "quantifiers": "The conclusion quantifies over all positive indices. The natural type with lower bound one is equivalent to the source range of positive integers.",
+      "scope_and_credit": "Hanna posed the conjecture in the OEIS entry. TrureTuring receives separate credit for the full formal proof at the fixed revision.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "642af6a825f9b0c31a36120b2cc1dd80a3848e7c523a15a1cbcd89bfb51abb1b",
+  "repository": "lean4human/L4H-20261210-111440-C091-hanna-a300734-square-index-divisibility",
+  "reviewer_operation": "site-review-T5gc_qHhvo_KhfWyec5L9X7BacHliNeTQgjwJB9wZfc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed A300734 heading at line 131 gives the vanishing diagonal with exponent 2n² and index above one. DATA, OFFSET, EXAMPLE, and the PARI initialization supply the two initial coefficients. The formal inverse follows from the constant coefficient one. COMMENTS at line 200 gives the entire conclusion for every positive index. The example rows and finite data illustrate the same conjecture. Both website languages and the frozen README preserve the assumptions and direction, and the original entry poses no further independent question.",
+  "source_digest": "0e172546ec25a46af2bbeed21d0571079ad64d6419b6c43aa4f073e802ca7852",
+  "target_id": "proposition"
+}

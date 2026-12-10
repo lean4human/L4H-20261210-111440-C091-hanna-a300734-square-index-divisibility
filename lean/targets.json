@@ -24,6 +24,30 @@
           "value": "代入的表达式随次数变化。猜想断言这些对角系数消失会迫使原级数的每个正下标系数被其下标的平方整除。"
         }
       },
+      "review": {
+        "boundary_cases": "Indices zero and one provide initial coefficients. Diagonal vanishing starts at two, and divisibility starts at one with divisor one.",
+        "correspondence": {
+          "conclusion": "For every positive index, the integer square of the index divides the corresponding integer coefficient of A.",
+          "correspondence": "PowerSeries.subst and PowerSeries.coeff express the source condition degree by degree. Existence and uniqueness at exponent m ↦ 2m² identify the source series with every series satisfying the frozen premises.",
+          "definitions": "The source formal series is PowerSeries ℤ, with a(n) given by PowerSeries.coeff n A. The quotient uses the inverse determined by the constant coefficient one.",
+          "hypotheses": "The degree-zero and degree-one coefficients are both one. For every n above one, the degree-n coefficient vanishes after substituting x times the (2n²)-th power of the formal inverse of A.",
+          "reviewer": "site-review-T5gc_qHhvo_KhfWyec5L9X7BacHliNeTQgjwJB9wZfc",
+          "scope": "The target is the sole conjecture in A300734. Its full quantifier range is retained, and the related OEIS entries specify separately indexed questions.",
+          "source_statement": "A300734’s heading imposes the vanishing condition above degree one. Its COMMENTS poses square-index divisibility at every positive index."
+        },
+        "dependencies": "The frozen target imports Mathlib for formal series, inverses, and substitution. The separate solution imports the pinned TrureTuring module for uniqueness and divisibility.",
+        "domains": "Coefficients and divisibility lie in ℤ. Indices are natural numbers, with each guard matching the source’s corresponding positive integer range.",
+        "evidence": {
+          "audit_sha256": "f383f5773d9153c386e3eaca4af27697b6d31f5a9e7542816cc519cd88e08277",
+          "owner_pull_request": 1,
+          "proposal_sha256": "642af6a825f9b0c31a36120b2cc1dd80a3848e7c523a15a1cbcd89bfb51abb1b"
+        },
+        "nonvacuity": "The pinned generating_equation theorem at exponent m ↦ 2m² provides an actual series satisfying both normalizations and all diagonal equations.",
+        "preparer": "site-publication-6842ddbdf6fa656006d1eafeb4e094593f0b26c7",
+        "reviewer": "site-review-T5gc_qHhvo_KhfWyec5L9X7BacHliNeTQgjwJB9wZfc",
+        "source_sha256": "0e172546ec25a46af2bbeed21d0571079ad64d6419b6c43aa4f073e802ca7852",
+        "target_digest": "ed065c95c28a566b71f3d473ca929766ff051061749e1e92c6312a711473d144"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "6842ddbdf6fa656006d1eafeb4e094593f0b26c7",
         "sha256": "0e172546ec25a46af2bbeed21d0571079ad64d6419b6c43aa4f073e802ca7852"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ed065c95c28a566b71f3d473ca929766ff051061749e1e92c6312a711473d144"
     }
   }

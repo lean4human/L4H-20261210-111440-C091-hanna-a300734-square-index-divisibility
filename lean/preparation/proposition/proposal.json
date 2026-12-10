@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$A(x)=\\sum_{n\\ge 0} a(n)x^n\\in\\mathbb{Z}[[x]]$",
+      "id": "integer-series",
+      "lean_fragment": "∀ A : PowerSeries ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a(0)=a(1)=1$",
+      "id": "constant-coefficient",
+      "lean_fragment": "PowerSeries.coeff 0 A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a(0)=a(1)=1$",
+      "id": "linear-coefficient",
+      "lean_fragment": "PowerSeries.coeff 1 A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Since $A(0)=1$, division by $A(x)^{2n^2}$ uses the formal multiplicative inverse in $\\mathbb{Z}[[x]]$.",
+      "id": "formal-inverse",
+      "lean_fragment": "PowerSeries.X * PowerSeries.invOfUnit A 1 ^ (2 * n ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "that satisfies the following condition for every integer $n>1$.\n$$\n[x^n]A\\!\\left(\\frac{x}{A(x)^{2n^2}}\\right)=0.\n$$",
+      "id": "vanishing-diagonal",
+      "lean_fragment": "(∀ n : ℕ, 1 < n →\n      PowerSeries.coeff n (A.subst (PowerSeries.X * PowerSeries.invOfUnit A 1 ^ (2 * n ^ 2))) = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that $n^2$ divides $a(n)$ for every integer $n\\ge 1$.",
+      "id": "positive-index-divisibility",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → (n : ℤ) ^ 2 ∣ PowerSeries.coeff n A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6842ddbdf6fa656006d1eafeb4e094593f0b26c7",
+  "reading": {
+    "en": {
+      "contribution": "The proposition records the integer series, both initial coefficients, and the diagonal condition at degrees above one. It asks for square-index divisibility at every positive index.",
+      "credit": "Paul D. Hanna posed the conjecture in the COMMENTS of OEIS A300734. Its AUTHOR field dates the entry to March 11, 2018. The pinned TrureTuring theorem supplies the full formal proof.",
+      "motivation": "In A300734, the substitution depends on the index. Vanishing along its diagonal prompts an arithmetic question about the coefficients of the original series.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 0} a(n)x^n\\in\\mathbb{Z}[[x]]$ be the formal power series with $a(0)=a(1)=1$ that satisfies the following condition for every integer $n>1$.\n$$\n[x^n]A\\!\\left(\\frac{x}{A(x)^{2n^2}}\\right)=0.\n$$\nProve or disprove that $n^2$ divides $a(n)$ for every integer $n\\ge 1$.",
+      "title": "Hanna’s square-index divisibility conjecture for OEIS A300734"
+    },
+    "zh": {
+      "contribution": "目标保留整数系数、两个初值以及次数大于一时的对角消失条件，并断言每个正下标的平方整除其对应系数。",
+      "credit": "Paul D. Hanna 在 OEIS A300734 的 COMMENTS 栏提出猜想。AUTHOR 栏记载条目日期为 2018 年 3 月 11 日。固定版本的 TrureTuring 声明给出完整形式化证明。",
+      "motivation": "在 A300734 中，代入式随下标变化。各次代入后的对角系数消失，引出了关于原级数系数整除性的猜想。",
+      "statement": "令 $A(x)=\\sum_{n\\ge 0} a(n)x^n\\in\\mathbb{Z}[[x]]$ 为满足 $a(0)=a(1)=1$ 的形式幂级数，并且对每个整数 $n>1$ 都有\n$$\n[x^n]A\\!\\left(\\frac{x}{A(x)^{2n^2}}\\right)=0.\n$$\n证明或否证：对每个整数 $n\\ge 1$，都有 $n^2$ 整除 $a(n)$。",
+      "title": "Hanna 关于 OEIS A300734 的下标平方整除猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111440-C091-hanna-a300734-square-index-divisibility",
+  "review_scope": {
+    "boundary_cases": "Indices zero and one provide initial coefficients. Diagonal vanishing starts at two, and divisibility starts at one with divisor one.",
+    "correspondence": {
+      "conclusion": "For every positive index, the integer square of the index divides the corresponding integer coefficient of A.",
+      "correspondence": "PowerSeries.subst and PowerSeries.coeff express the source condition degree by degree. Existence and uniqueness at exponent m ↦ 2m² identify the source series with every series satisfying the frozen premises.",
+      "definitions": "The source formal series is PowerSeries ℤ, with a(n) given by PowerSeries.coeff n A. The quotient uses the inverse determined by the constant coefficient one.",
+      "hypotheses": "The degree-zero and degree-one coefficients are both one. For every n above one, the degree-n coefficient vanishes after substituting x times the (2n²)-th power of the formal inverse of A.",
+      "reviewer": "site-review-T5gc_qHhvo_KhfWyec5L9X7BacHliNeTQgjwJB9wZfc",
+      "scope": "The target is the sole conjecture in A300734. Its full quantifier range is retained, and the related OEIS entries specify separately indexed questions.",
+      "source_statement": "A300734’s heading imposes the vanishing condition above degree one. Its COMMENTS poses square-index divisibility at every positive index."
+    },
+    "dependencies": "The frozen target imports Mathlib for formal series, inverses, and substitution. The separate solution imports the pinned TrureTuring module for uniqueness and divisibility.",
+    "domains": "Coefficients and divisibility lie in ℤ. Indices are natural numbers, with each guard matching the source’s corresponding positive integer range.",
+    "nonvacuity": "The pinned generating_equation theorem at exponent m ↦ 2m² provides an actual series satisfying both normalizations and all diagonal equations.",
+    "preparer": "site-publication-6842ddbdf6fa656006d1eafeb4e094593f0b26c7",
+    "reviewer": "site-review-T5gc_qHhvo_KhfWyec5L9X7BacHliNeTQgjwJB9wZfc",
+    "source_sha256": "0e172546ec25a46af2bbeed21d0571079ad64d6419b6c43aa4f073e802ca7852",
+    "target_digest": "ed065c95c28a566b71f3d473ca929766ff051061749e1e92c6312a711473d144"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A300734, COMMENTS, “Conjecture: n^2 divides a(n) for n>=1.” The entry heading gives the vanishing condition. DATA, OFFSET, EXAMPLE, and the PARI code in PROG fix the normalization.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed the divisibility conjecture in OEIS A300734. The TrureTuring team proved the full assertion in the cited Lean theorem at the pinned revision.",
+    "revision": "6842ddbdf6fa656006d1eafeb4e094593f0b26c7",
+    "sha256": "0e172546ec25a46af2bbeed21d0571079ad64d6419b6c43aa4f073e802ca7852"
+  },
+  "source_digest": "0e172546ec25a46af2bbeed21d0571079ad64d6419b6c43aa4f073e802ca7852",
+  "sources": {
+    "README.md": {
+      "sha256": "0e172546ec25a46af2bbeed21d0571079ad64d6419b6c43aa4f073e802ca7852"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    PowerSeries.coeff 0 A = 1 →\n    PowerSeries.coeff 1 A = 1 →\n    (∀ n : ℕ, 1 < n →\n      PowerSeries.coeff n (A.subst (PowerSeries.X * PowerSeries.invOfUnit A 1 ^ (2 * n ^ 2))) = 0) →\n    ∀ n : ℕ, 1 ≤ n → (n : ℤ) ^ 2 ∣ PowerSeries.coeff n A\n",
+    "state": "preparing",
+    "target_digest": "ed065c95c28a566b71f3d473ca929766ff051061749e1e92c6312a711473d144"
+  },
+  "target_id": "proposition"
+}
